@@ -1,0 +1,11 @@
+{
+  "name": "calcul-mental-cm2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application web d'entraînement au calcul mental pour le CM2 (leçons, entraînement, mode TNI).",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "start": "npx --yes serve public"
+  },
+  "license": "UNLICENSED"
+}
