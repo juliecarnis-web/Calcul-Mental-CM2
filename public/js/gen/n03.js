@@ -5,6 +5,7 @@ export const id = '03';
 const PREC = {
   unit: { step: U, txt: "à l'unité près", dec: 0, name: 'unité' },
   tenth: { step: 100000, txt: 'au dixième près', dec: 1, name: 'dixième' },
+  hundredth: { step: 10000, txt: 'au centième près', dec: 2, name: 'centième' },
   ten: { step: 10 * U, txt: 'à la dizaine près', dec: 0, name: 'dizaine' },
 };
 
@@ -57,34 +58,48 @@ export function build({ terms, ops, prec, level = 1 }, rng = Math.random) {
 
 const notHalf = (t, step) => (t % step) * 2 !== step;
 
+/** Un terme avec `dec` décimales (1 à 3), jamais déjà arrondi ni pile à mi-chemin. */
 function term(rng, ipLo, ipHi, dec, step) {
   for (;;) {
     const ip = ri(rng, ipLo, ipHi);
-    const f = dec === 1 ? ri(rng, 1, 9) * 100000 : ri(rng, 1, 99) * 10000;
+    const f = dec === 1 ? ri(rng, 1, 9) * 100000 : dec === 2 ? ri(rng, 1, 99) * 10000 : ri(rng, 1, 999) * 1000;
     const t = ip * U + f;
-    if (notHalf(t, step)) return t;
+    if (t % step !== 0 && notHalf(t, step)) return t;
   }
 }
 
+// Pour chaque précision : [nombre de décimales des termes, partie entière min, max]
+const SPEC = {
+  ten: { dec: [1, 2], ip: [10, 480], step: 10 * U },
+  unit: { dec: [1, 2], ip: [2, 90], step: U },
+  tenth: { dec: [2, 3], ip: [0, 40], step: 100000 },
+  hundredth: { dec: [3, 3], ip: [0, 9], step: 10000 },
+};
+const pickPrec = (rng, weights) => {
+  const total = weights.reduce((a, [, w]) => a + w, 0);
+  let r = rng() * total;
+  for (const [k, w] of weights) { if ((r -= w) < 0) return k; }
+  return weights[0][0];
+};
+
 export function random(level, rng) {
-  if (level === 1) {
-    const ops = [rng() < 0.75 ? '+' : '−'];
-    let a = term(rng, 1, 15, 1, U), b = term(rng, 1, 9, 1, U);
-    if (ops[0] === '−' && roundTo(a, U) <= roundTo(b, U)) [a, b] = [Math.max(a, b) + U, Math.min(a, b)];
-    return build({ terms: [a, b], ops, prec: 'unit', level }, rng);
+  // Niveau 1 : unité ou dixième, deux nombres. Niveau 2 : unité, dixième ou centième.
+  // Niveau 3 : toutes les précisions (dizaine comprise), parfois trois nombres.
+  const prec = level === 1 ? pickPrec(rng, [['unit', 6], ['tenth', 4]])
+    : level === 2 ? pickPrec(rng, [['unit', 2], ['tenth', 4], ['hundredth', 4]])
+      : pickPrec(rng, [['ten', 2], ['unit', 2], ['tenth', 3], ['hundredth', 3]]);
+  const S = SPEC[prec];
+  const n = level === 3 && rng() < 0.4 ? 3 : 2;
+  // premier terme plus grand, nombre de décimales varié (sauf niveau 1 : toujours le plus simple)
+  const mk = (i) => term(rng, S.ip[0], level === 1 && prec === 'unit' ? (i ? 9 : 15) : S.ip[1], level === 1 || i % 2 === 0 ? S.dec[0] : S.dec[1], S.step);
+  const terms = Array.from({ length: n }, (_, i) => mk(i));
+  let ops = Array(n - 1).fill('+');
+  if (level < 3 && n === 2 && prec !== 'ten' && rng() < 0.25) {
+    ops = ['−'];
+    if (roundTo(terms[0], S.step) <= roundTo(terms[1], S.step)) terms.reverse();
+    if (roundTo(terms[0], S.step) <= roundTo(terms[1], S.step)) ops = ['+'];
   }
-  if (level === 2) {
-    const mixed = rng() < 0.5;
-    const a = mixed ? term(rng, 5, 50, 1, 100000) / 1 : term(rng, 0, 9, 2, 100000);
-    const b = term(rng, 0, mixed ? 0 : 9, 2, 100000);
-    return build({ terms: [a, b], ops: ['+'], prec: 'tenth', level }, rng);
-  }
-  const three = rng() < 0.35;
-  const prec = rng() < 0.5 ? 'ten' : 'unit';
-  const hi = prec === 'ten' ? 480 : 90;
-  const terms = [term(rng, 10, hi, 1, prec === 'ten' ? 10 * U : U), term(rng, 10, hi, 2, prec === 'ten' ? 10 * U : U)];
-  if (three) terms.push(term(rng, 10, hi, 1, prec === 'ten' ? 10 * U : U));
-  return build({ terms, ops: three ? ['+', '+'] : ['+'], prec, level }, rng);
+  return build({ terms, ops, prec, level }, rng);
 }
 
 export const model = () => build({ terms: [7_800_000, 2_300_000], ops: ['+'], prec: 'unit', level: 1 }, () => 0.3);

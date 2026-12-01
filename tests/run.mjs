@@ -80,7 +80,7 @@ for (const id of Object.keys(GENS)) {
           if (ex.notion === '03') {
             const p = ex.q.replace(' ≈ ?', '').split(' ');
             let acc = null; let op = '+';
-            const step = ex.instr.includes('dizaine') ? 10 : ex.instr.includes('dixième') ? 0.1 : 1;
+            const step = ex.instr.includes('dizaine') ? 10 : ex.instr.includes('dixième') ? 0.1 : ex.instr.includes('centième') ? 0.01 : 1;
             const rd = (t) => Math.round(Math.round((t / step) * 1e9) / 1e9 + 1e-9) * step;
             for (const tok of p) {
               if (tok === '+' || tok === '−') { op = tok; continue; }

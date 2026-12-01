@@ -298,7 +298,7 @@ function runTraining(ids, cfg, presetItems = null, opts = {}) {
 }
 
 // Les erreurs sont refaites avec de nouveaux nombres, même notion, même niveau.
-const regen = (ex) => (ex.concept ? buildConcept(ex.notion, Number(ex.key.split('|')[2])) : cfg.abacus ? abacusify(makeExercise(ex.notion, ex.level)) : makeExercise(ex.notion, ex.level));
+const regen = (ex) => (ex.concept ? buildConcept(ex.notion, Number(ex.key.split('|')[2])) : ex.abacus ? abacusify(makeExercise(ex.notion, ex.level)) : makeExercise(ex.notion, ex.level));
 
 // ───────────────────────────── Routeur ─────────────────────────────
 function route() {
