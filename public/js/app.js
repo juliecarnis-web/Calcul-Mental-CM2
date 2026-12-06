@@ -9,6 +9,7 @@ import { $, $$, pickerHtml, pickerTools, wirePicker, orderedIds, solutionHtml, s
 import { mountClassSetup } from './classroom.js';
 import { ABACUS_NOTIONS, abacusify } from './abacus.js';
 import { buildConceptSet, buildConcept, conceptTotal } from './content/qcm.js';
+import { mountProf } from './prof.js';
 
 const app = document.getElementById('app');
 let current = null; // écran courant : { destroy() }
@@ -308,6 +309,7 @@ function route() {
   if (path === 'apprendre') learnSelect();
   else if (path === 'reviser') reviseSelect();
   else if (path === 'entrainer') trainSelect();
+  else if (path === 'prof') mountProf({ setView, mount });
   else if (path === 'classe') mountClassSetup({ setView, mount, params: params() });
   else home();
 }

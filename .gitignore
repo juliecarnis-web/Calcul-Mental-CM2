@@ -2,3 +2,8 @@ node_modules/
 .vercel/
 .DS_Store
 *.log
+
+# Espace enseignant : ne jamais publier
+prive/
+dist/
+__pycache__/

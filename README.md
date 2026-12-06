@@ -81,6 +81,46 @@ Les titres (cursive scolaire *Playwrite FR Moderne*) et le texte (*Andika*, con�
 
 Sans les polices, l'application reste utilisable avec les polices cursive et sans-serif du système.
 
+## Espace enseignant (#prof)
+
+Même espace que « Étude de la langue CM2 » : connexion par mot de passe (👁, alerte Verrouillage majuscules, « Rester connectée », « Verrouiller »), manuel PDF,
+exercices du manuel un par un avec correction, projection TNI (Espace = question suivante, A = tout, C = correction, ← → = exercice, F = plein écran, Échap),
+PDF en 3 mises en page (A4 portrait à la suite, A4 portrait un exercice par page avec verso facultatif, BEX A4 paysage avec correction au verso en cursive bleue sur Seyès).
+Lien « 🔒 Espace enseignant » en pied de page. **Étape 1 : chapitres 0 à 2 (exercices 00 à 29).** Chapitres 3 à 8 et pratique délibérée : étapes suivantes.
+
+**Protection (le dépôt GitHub est public).** Les originaux sont dans `prive/` (manuel.pdf, manuel.txt, fabriquer.mjs, exercices.mjs, lecture_bouliers.json), ignoré par git avec `dist/` et `__pycache__/`.
+`npm run chiffrer` (AES-256-GCM, PBKDF2-SHA256 310 000 itérations) écrit `public/prof/` ; le mot de passe est affiché en clair à la saisie, confirmé (o/n), 10 caractères minimum, et n'est écrit nulle part.
+`npm run verifier` contrôle un mot de passe et que `public/prof/` est bien la version poussée sur GitHub. Après toute modification de `prive/` : `node prive/fabriquer.mjs`, `npm test`, `npm run chiffrer`, puis git.
+Tests : `npm test` (Node : fidélité au manuel, chaque réponse recalculée à part, bouliers) et `MDP='…' python3 tests/e2e_prof.py` (navigateur : pas de défilement au TNI, BEX sans débordement, zoom ×1 à ×4, titre rouge, lignes à 0,3 mm, mobile).
+
+## Cas litigieux (étape 1) — À valider
+1. **Ex 01** : le boulier du manuel montre 5,9, les calculs f) à j) partent de 5,8. Retenu : 5,8 (le nombre écrit fait foi). Autre possibilité : 5,9 partout.
+2. **Ex 07** : boulier 1 238,0 / texte 1 248,0. Retenu : 1 248,0. Autre : 1 238,0.
+3. **Ex 09** : boulier 3 830,6 / texte 4 830,6. Retenu : 4 830,6. Autre : 3 830,6.
+4. **Ex 19** : a) et b) reprennent l'ex 18 mot pour mot. Variante proposée : 85/10, 305/100, 375/100 (même consigne, même type). Autre : version du manuel (45/10, 205/100, 375/100).
+5. **Ex 18 c)** : 125/100 reprend l'ex 17 c). Gardé tel quel (signalé).
+6. **Ex 13 c)** : 40/100 = 0,4 ; « 0,40 » affiché en « aussi possible » au TNI (jamais au verso).
+7. Titre du chapitre 1 : « Fraction usuelles » corrigé en « Fractions usuelles ».
+8. **Bouliers** : les captures du manuel n'ont que 4 billes basses par tige ; ils sont redessinés avec le boulier actuel (5 billes) d'après le nombre lu (planche de contrôle fournie).
+9. Ex 04 de la notion de l'appli (multiples ET diviseurs, et 10) : le manuel ne traite que les multiples de 2, 3, 5, 9.
+
+## Chapitres 3 à 8 et pratique délibérée — À valider
+10. **Estimation (ch. 3)** — règle retenue (leçon 03, « de 0 à 4 je garde, de 5 à 9 j'augmente de 1 ») : a) à e) on garde le nombre du boulier et on arrondit le nombre ajouté ou retiré (au dixième s'il est < 1, à l'unité sinon) ; f) à j) on arrondit les deux nombres (à l'unité, ou à la dizaine si l'un dépasse 100) ; l'autre précision est donnée en « aussi possible » (à l'unité, pour les nombres > 100).
+11. **Exercice 35** — le manuel répète a) à e) dans la 2e colonne (f à j absents) : variante proposée pour f) à j).
+12. **Exercice 58** — mêmes trois bouliers que l'exercice 57 : variante 38,4 ; 42,5 ; 46,8.
+13. **Exercices 76 et 78** — g) à j) identiques à ceux de 75 et de 77 : variantes proposées.
+14. **Exercice 89** — f) à j) identiques à ceux de 81 : variante proposée.
+15. **Chapitre 6** — le manuel imprime « Calcule les produits. » pour des divisions : consigne corrigée en « Calcule les quotients. ».
+16. **Chapitre 4** — la consigne varie selon l'exercice (multiples de 2, 5, 3 ou 9) ; les questions « Multiple de N ? » sont ajoutées pour projeter la correction nombre par nombre ; le cahier ne recopie que les multiples.
+17. **Pratique délibérée A et B** — le manuel n'imprime pas de consigne : « Écris le nombre lu sur le boulier. » (A) et « Inscris le nombre sur le boulier. » (B) sont proposées. B : la correction (verso du BEX) donne la valeur de chacune des 10 tiges, de gauche à droite.
+18. **Bouliers** — virgule rouge (ch. 2 et 3) ou trait vert (ch. 5 à 8) seulement là où le manuel en montre un, après la 7e tige ; ch. 4 et pratique A : aucun.
+
+## Décisions validées
+- Calcul en ligne (boulier + nombre décimal, et tout chapitre de calcul en ligne) : la correction montre le calcul complet, « 2,4 + 0,1 = 2,5 », au TNI et au verso des BEX.
+- Pratique délibérée numérotée A1 à A24 et B1 à B24, proposée uniquement dans l'export PDF BEX, jamais à l'affichage TNI.
+- Bouliers redessinés avec la cinquième bille unaire inactive.
+- Doublons du manuel : une variante du même exercice est proposée (même consigne, même contexte), à valider.
+
 ## Points à valider avec l'enseignante
 
 - **Contenus** : les leçons et procédures reprennent les mémos et slides fournis (notions 00 à 05). Les procédures des notions **06, 07 et 08** n'étaient pas dans les slides : elles ont été rédigées dans le même format à partir des mémos, à relire.
