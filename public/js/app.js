@@ -62,7 +62,9 @@ function home() {
       <p class="lead">Clique sur une notion pour l'apprendre ou t'entraîner.</p>
       <div class="picker">${NOTIONS.map((n) => { const st = store.status(n.id); return `<a class="ncard" style="text-decoration:none" href="#apprendre" data-pref="learnSel" data-ids="${n.id}"><span class="nnum" aria-hidden="true">${n.n}</span><span class="ntitle">${n.short}</span><span class="nstate ${st.cls}">${st.label}</span></a>`; }).join('')}</div>
     </section>
-    <p class="lead"><a href="#tables">× Les tables de multiplication</a> · <a href="#bonus1">Bonus 1 : mémoriser ses tables</a></p>`, { title: 'Accueil' });
+    <section aria-labelledby="mt"><h2 id="mt">Les tables de multiplication</h2>
+      <div class="picker"><a class="ncard" style="text-decoration:none" href="#bonus1"><span class="nnum" aria-hidden="true">+</span><span class="ntitle">Bonus 1 : mémoriser ses tables de multiplication</span><span class="nstate">Leçon bonus</span></a>
+      <a class="ncard" style="text-decoration:none" href="#tables"><span class="nnum" aria-hidden="true">×</span><span class="ntitle">S'entraîner sur les tables</span><span class="nstate">Grille, défi, table à trous</span></a></div></section>`, { title: 'Accueil' });
 }
 
 // ───────────────────────────── Apprendre ─────────────────────────────
