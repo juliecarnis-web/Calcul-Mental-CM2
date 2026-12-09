@@ -115,6 +115,22 @@ Tests : `npm test` (Node : fidélité au manuel, chaque réponse recalculée à 
 17. **Pratique délibérée A et B** — le manuel n'imprime pas de consigne : « Écris le nombre lu sur le boulier. » (A) et « Inscris le nombre sur le boulier. » (B) sont proposées. B : la correction (verso du BEX) donne la valeur de chacune des 10 tiges, de gauche à droite.
 18. **Bouliers** — virgule rouge (ch. 2 et 3) ou trait vert (ch. 5 à 8) seulement là où le manuel en montre un, après la 7e tige ; ch. 4 et pratique A : aucun.
 
+## Tables de multiplication (#tables, #bonus1, #classe-tables) — À valider
+
+Module ajouté sans toucher aux notions : `public/js/tables-core.js` (calcul pur, testé), `public/js/tables.js` (écrans), styles `.tb-*` en fin de `style.css`.
+
+- **Bonus 1 : mémoriser ses tables de multiplication** (`#bonus1`, lien sous le sélecteur d'« Apprendre » et sur l'accueil) : 4 étapes — Je retiens / 11 procédures illustrées (points) / exemple guidé pas à pas / **table de Pythagore à trous**.
+- **Table à trous** : tirée au hasard, de 1 à 100 trous au choix (curseur), « Nouvelle table » illimité, Vérifier / Aide (procédure de la case choisie) / Corrigé / Effacer. Présente dans la leçon et dans S'entraîner.
+- **S'entraîner → Les tables** (`#tables`) : grille 10 × 10 des progrès (clic = procédure), séance « Apprendre » adaptative (faits ratés ou lents plus souvent, 10/20/30 questions), Défi 60 s. Formats : 7 × 8 = ?, 7 × ? = 56, 56 ÷ 7 = ?.
+- **En classe → Tables** (`#classe-tables`) : tables éclair (ardoises, chrono réglable, M = procédure), procédure du jour (étapes à la barre d'espace), mur des tables (table à trous, clic ou Espace pour révéler).
+- Progression : uniquement dans le navigateur de l'élève (localStorage), sans compte.
+
+**Procédure retenue par facteur** (le facteur le plus « facile » mène) : 1, 10, 5 (moitié de ×10), 2 (double), 9 (10 × n − n), 3 (2 × n + n), 4 (double du double), 6 (5 × n + n), 8 (doubler trois fois), 7 (5 × n + 2 × n) ; en plus : chiffres du ×9, carré voisin (à partir de 6), moitié puis double.
+Seuils : maîtrisé = boîte 3 sur 4 ; réponse « lente » > 4 s (n'avance pas). ×0 exclu.
+
+Modifs hors fichiers nouveaux (liens seulement) : `app.js` (import, 3 routes, liens accueil / Apprendre / S'entraîner), `classroom.js` (1 lien).
+Tests : `tests/tables.mjs` (1898 contrôles : chaque équation de chaque procédure des 100 faits recalculée) et `tests/e2e_tables.py` (285 contrôles navigateur : trous 1–100, TNI sans défilement ≥ 16 px à 1024×768, 1280×720, 1366×768, mobile).
+
 ## Décisions validées
 - Calcul en ligne (boulier + nombre décimal, et tout chapitre de calcul en ligne) : la correction montre le calcul complet, « 2,4 + 0,1 = 2,5 », au TNI et au verso des BEX.
 - Pratique délibérée numérotée A1 à A24 et B1 à B24, proposée uniquement dans l'export PDF BEX, jamais à l'affichage TNI.

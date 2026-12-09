@@ -36,7 +36,7 @@ export function mountClassSetup(ctx) {
   const selected = new Set(cfg.ids);
   setView(`
     <h1>En classe</h1>
-    <p class="lead">Prépare une séance de calculs flash à projeter au tableau : les élèves répondent sur leurs ardoises.</p>
+    <p class="lead">Prépare une séance de calculs flash à projeter au tableau : les élèves répondent sur leurs ardoises. <a href="#classe-tables">× Séance sur les tables de multiplication</a></p>
     <div class="two-col">
       <div><h2>1. Notions de la séance</h2><div id="pk">${pickerHtml(selected, cfg.mode === 'qcm' ? 'concept' : 'proc')}</div>${pickerTools()}</div>
       <div id="panel"></div>

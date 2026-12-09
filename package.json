@@ -4,12 +4,12 @@
   "private": true,
   "description": "Application web d'entraînement au calcul mental pour le CM2 (leçons, entraînement, mode TNI).",
   "scripts": {
-    "test": "node tests/run.mjs && node tests/prof.mjs",
+    "test": "node tests/run.mjs && node tests/prof.mjs && node tests/tables.mjs",
     "start": "npx --yes serve public",
     "apercu": "node tools/bundle.mjs",
     "chiffrer": "node tools/chiffrer.mjs",
     "verifier": "node tools/verifier.mjs",
-    "test:navigateur": "python3 tests/e2e_prof.py"
+    "test:navigateur": "python3 tests/e2e_prof.py && python3 tests/e2e_tables.py"
   },
   "license": "UNLICENSED"
 }

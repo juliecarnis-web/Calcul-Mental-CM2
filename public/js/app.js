@@ -10,6 +10,7 @@ import { mountClassSetup } from './classroom.js';
 import { ABACUS_NOTIONS, abacusify } from './abacus.js';
 import { buildConceptSet, buildConcept, conceptTotal } from './content/qcm.js';
 import { mountProf } from './prof.js';
+import { mountTables, mountBonus1, mountTablesClass } from './tables.js';
 
 const app = document.getElementById('app');
 let current = null; // écran courant : { destroy() }
@@ -60,7 +61,8 @@ function home() {
     <section aria-labelledby="mn"><h2 id="mn">Mes notions</h2>
       <p class="lead">Clique sur une notion pour l'apprendre ou t'entraîner.</p>
       <div class="picker">${NOTIONS.map((n) => { const st = store.status(n.id); return `<a class="ncard" style="text-decoration:none" href="#apprendre" data-pref="learnSel" data-ids="${n.id}"><span class="nnum" aria-hidden="true">${n.n}</span><span class="ntitle">${n.short}</span><span class="nstate ${st.cls}">${st.label}</span></a>`; }).join('')}</div>
-    </section>`, { title: 'Accueil' });
+    </section>
+    <p class="lead"><a href="#tables">× Les tables de multiplication</a> · <a href="#bonus1">Bonus 1 : mémoriser ses tables</a></p>`, { title: 'Accueil' });
 }
 
 // ───────────────────────────── Apprendre ─────────────────────────────
@@ -72,7 +74,8 @@ function learnSelect() {
     <h1>Apprendre</h1>
     <p class="lead">Choisis une ou plusieurs notions vues en classe. Pour chacune : la leçon, la méthode, un exemple guidé, puis des exercices avec de l'aide.</p>
     ${pickerHtml(selected)}${pickerTools()}
-    <div class="actions"><button class="btn big" id="go" disabled>Commencer →</button></div>`, { title: 'Apprendre' });
+    <div class="actions"><button class="btn big" id="go" disabled>Commencer →</button></div>
+    <a class="ncard bonus-card" href="#bonus1" style="text-decoration:none"><span class="nnum" aria-hidden="true">+</span><span class="ntitle">Bonus 1 : mémoriser ses tables de multiplication</span><span class="nstate">Leçon bonus</span></a>`, { title: 'Apprendre' });
   const upd = () => {
     const n = selected.size;
     $('.count').textContent = n ? `${n} notion${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}` : 'Aucune notion choisie';
@@ -229,6 +232,7 @@ function trainSelect() {
   setView(`
     <h1>S'entraîner</h1>
     <p class="lead">Choisis les notions à travailler, puis règle ta série.</p>
+    <p><a class="btn ghost" href="#tables">× Les tables de multiplication</a></p>
     ${pickerHtml(selected)}${pickerTools()}
     <div class="panel"><h2>Ma série</h2>
       <div class="field"><span class="lab">Nombre d'exercices</span><div class="chips" id="g-count">${[5, 10, 15, 20].map((v) => chip('count', v, v, cfg.count)).join('')}</div></div>
@@ -309,6 +313,9 @@ function route() {
   if (path === 'apprendre') learnSelect();
   else if (path === 'reviser') reviseSelect();
   else if (path === 'entrainer') trainSelect();
+  else if (path === 'tables') mountTables({ setView, mount });
+  else if (path === 'bonus1') mountBonus1({ setView, mount });
+  else if (path === 'classe-tables') mountTablesClass({ setView, mount });
   else if (path === 'prof') mountProf({ setView, mount });
   else if (path === 'classe') mountClassSetup({ setView, mount, params: params() });
   else home();
