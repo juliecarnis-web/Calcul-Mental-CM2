@@ -114,7 +114,15 @@ for (const id of Object.keys(GENS)) {
 
 // Banque de QCM de concepts
 for (const [id, list] of Object.entries(QCM)) {
-  assert.ok(list.length >= 5, `QCM ${id} trop court`);
+  assert.ok(list.length >= 40, `QCM ${id} : ${list.length} questions (objectif : au moins 40)`);
+  const norm = (t) => String(t).replace(/<[^>]+>/g, '').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/[’']/g, "'").trim().toLowerCase();
+  assert.equal(new Set(list.map((e) => norm(e[0]))).size, list.length, `QCM ${id} : énoncés en double`);
+  assert.equal(new Set(list.map((e) => `${norm(e[0])}|${norm(e[1])}`)).size, list.length, `QCM ${id} : questions en double`);
+  list.forEach(([q, ok, bad]) => {
+    const all = [ok, ...bad].map(norm);
+    assert.equal(new Set(all).size, 4, `QCM ${id} « ${q} » : propositions identiques (espaces, ponctuation ou casse près)`);
+    assert.ok(all.every((t) => t.length > 0), `QCM ${id} « ${q} » : proposition vide`);
+  });
   list.forEach(([q, ok, bad, why], idx) => {
     total++;
     assert.equal(bad.length, 3, `QCM ${id}#${idx}: 3 distracteurs`);
@@ -127,7 +135,7 @@ for (const [id, list] of Object.entries(QCM)) {
 }
 const cs = buildConceptSet({ ids: Object.keys(QCM), count: 20, rng: createRng(3) });
 assert.equal(new Set(cs.map((e) => e.key)).size, cs.length, 'QCM sans répétition');
-assert.ok(conceptTotal(Object.keys(QCM)) >= 50);
+assert.ok(conceptTotal(Object.keys(QCM)) >= 40 * Object.keys(QCM).length);
 
 // Groupes multi-niveaux : une carte par niveau, même notion
 for (const g of buildGroups({ ids: Object.keys(GENS), count: 18, levels: [1, 2, 3], rng: createRng(5) })) {
