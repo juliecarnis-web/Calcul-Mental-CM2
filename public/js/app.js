@@ -310,9 +310,16 @@ function runTraining(ids, cfg, presetItems = null, opts = {}) {
 const regen = (ex) => (ex.concept ? buildConcept(ex.notion, Number(ex.key.split('|')[2])) : ex.abacus ? abacusify(makeExercise(ex.notion, ex.level)) : makeExercise(ex.notion, ex.level));
 
 // ───────────────────────────── Routeur ─────────────────────────────
+// Bonus proposés dans « Je révise, je mémorise » : les mêmes cartes que sur la page d'accueil de l'appli.
+// Si tu ajoutes un bonus à l'appli, ajoute-le aussi ici : il apparaîtra tout seul dans l'accueil.
+const BONUS_ACCUEIL = [
+  { id: 'bonus1', titre: 'Mémoriser ses tables de multiplication', texte: 'Leçon bonus' },
+  { id: 'tables', titre: 'S’entraîner sur les tables', texte: 'Grille, défi, table à trous' },
+];
+
 // Démarrage direct depuis l'accueil « Je révise, je mémorise » (voir hub.js).
 function hubRoute(path) {
-  if (path === 'catalogue') { hubCatalogue(NOTIONS); return true; }
+  if (path === 'catalogue') { hubCatalogue(NOTIONS, BONUS_ACCUEIL); return true; }
   if (path === '' || path === 'accueil') { mount(null); setView(hubDoneHtml(), { title: 'Terminé' }); hubSend('fini'); return true; }
   const p = params(), ids = orderedIds(idsFromParams(p)), q = Number(p.get('q')) || 8;
   if (!p.has('auto') || !ids.length) return false;
