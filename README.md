@@ -145,3 +145,9 @@ Tests : `tests/tables.mjs` (1898 contrôles : chaque équation de chaque procéd
 - **Notion 8** : les produits ×2, ×0,5, ×10, ×0,1, ×5 viennent du manuel ; le produit décomposé 1,5 × 4 = (1×4) + (0,5×4) (progression) est ajouté au niveau 3.
 - **Estimation (notion 3)** : proposée en QCM (4 réponses, avec le niveau de précision indiqué dans la consigne).
 - Les énoncés sont tous générés (nombres originaux) : aucun énoncé du manuel n'est recopié.
+
+## Pont avec « Dans ma classe ! »
+Trois changements seulement : `public/js/pont-prof.js` (commun à toutes les applis), `public/js/pont-appli.js` (propre à cette appli) et une ligne d'import dans `public/js/app.js`.
+Le pont est inactif quand l'appli est ouverte normalement. Il n'obéit qu'à l'adresse écrite dans `ORIGINES` (`pont-prof.js`), et ne donne les exercices qu'avec le mot de passe de l'espace enseignant, qui n'est enregistré nulle part.
+La fiche (PDF, modelage) et la projection d'un exercice sont celles de l'appli : le pont utilise ses boutons « Préparer le PDF » et « Projeter au TNI » (`#pprint`, `#pplay`) et la classe `.xex`. Garder ces noms si `prof.js` change.
+Tests : `node tests/pont.mjs`.

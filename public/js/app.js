@@ -11,6 +11,7 @@ import { ABACUS_NOTIONS, abacusify } from './abacus.js';
 import { buildConceptSet, buildConcept, conceptTotal } from './content/qcm.js';
 import { mountProf } from './prof.js';
 import { HUB, hubSend, hubDoneHtml, hubCatalogue } from './hub.js';
+import { PONT } from './pont-prof.js'; // pont avec « Dans ma classe ! » : inactif hors de ce site
 import { mountTables, mountBonus1, mountTablesClass } from './tables.js';
 
 const app = document.getElementById('app');
